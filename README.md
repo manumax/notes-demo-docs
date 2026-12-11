@@ -8,12 +8,12 @@ The Notes API is a small HTTP API for managing notes in memory. A note has six f
 
 | Field | Type | Description |
 |---|---|---|
+| `priority` | string | Priority of the note: `low`, `medium`, or `high`; defaults to `medium` |
 | `id` | integer | Server-assigned identifier |
 | `title` | string | Short title for the note |
 | `content` | string | Body of the note |
 | `tags` | array of strings | Optional labels used to group notes |
 | `pinned` | boolean | Whether the note is pinned; defaults to `false` |
-| `priority` | string | Priority of the note: `low`, `medium`, or `high`; defaults to `medium` |
 
 New notes receive a unique integer `id`. The baseline implementation does not persist data across process restarts.
 
@@ -53,11 +53,11 @@ Request body:
 
 ```json
 {
+  "priority": "high",
   "title": "Shopping list",
   "content": "Milk and coffee",
   "tags": ["personal", "shopping"],
-  "pinned": true,
-  "priority": "high"
+  "pinned": true
 }
 ```
 
@@ -77,11 +77,11 @@ Request body:
 
 ```json
 {
+  "priority": "medium",
   "title": "Updated shopping list",
   "content": "Milk, coffee, and tea",
   "tags": ["personal"],
-  "pinned": false,
-  "priority": "medium"
+  "pinned": false
 }
 ```
 
